@@ -1,0 +1,35 @@
+.tab-label { display: contents; }
+
+/* Portrait phones and short landscape touch screens. */
+@media (hover: none) and (pointer: coarse) and (max-width: 600px),
+       (hover: none) and (pointer: coarse) and (orientation: landscape) and (max-height: 540px) and (max-width: 1024px) {
+  body header { min-height: 52px; padding: 4px 3vw; gap: 8px; }
+  header .brand img { width: clamp(56px, 18vw, 98px); }
+  header nav { gap: clamp(2px, 1vw, 10px); }
+  header nav a { display: grid; place-items: center; min-width: 44px; min-height: 44px; }
+  header nav img { height: clamp(17px, 4.8vw, 28px); min-height: 0; }
+  header .tab-label { display: block; position: relative; }
+  header nav a[aria-current="page"]::after { content: none; }
+  nav a[aria-current="page"] .tab-label::after {
+    content: ""; position: absolute; inset-inline: 0; top: calc(100% + 4px);
+    height: 2px; background: var(--gold); pointer-events: none;
+  }
+  .selectors button, .viewer button { min-height: 44px; min-width: 44px; }
+  .social { gap: 0; padding: 0 4px env(safe-area-inset-bottom, 0px); }
+  .social a, .social summary { min-width: 44px; height: 44px; display: grid; place-items: center; }
+  .social details[open], .social details > div { gap: 0; }
+}
+
+@media (hover: none) and (pointer: coarse) and (orientation: landscape) and (max-height: 540px) and (max-width: 1024px) {
+  .dossier {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    grid-template-areas: "record portrait" "featured clan";
+    gap: 10px; font-size: 1rem; align-items: start;
+  }
+  .record { height: auto; gap: 8px; }
+  .record .facts { max-height: none; }
+  .record .identity { flex: auto; }
+  .identity .pane-scroll, .featured .rail, .clan-peers .peers { max-height: 60dvh; }
+  .portrait-stage { width: 100%; position: sticky; top: 56px; }
+  .dossier .portrait-stage { max-width: calc(100dvh - 60px); justify-self: center; }
+}

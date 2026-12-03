@@ -1,0 +1,54 @@
+---
+import Layout from '../../Layout.astro';
+import rim from '../../portrait-rim.svg?url';
+import Gallery from '../../Gallery.astro';
+import {db,characterIds,route,media,portrait,members,rich} from '../../content';
+export function getStaticPaths(){return characterIds.map(id=>({params:{id}}))}
+const {id}=Astro.params;
+const person=db.char[id];
+const clan=db.lore_graph[id]?.clan;
+const affiliation=db.clans[clan];
+const fields={nickname:'Nickname(s)',age:'Age',race_species:'Race / Species',fraction:'Faction',role_in_the_clan:'Role in the clan'};
+const categories=[
+ ['main','Main',''],['concept_role','Concept','Concept & Role'],
+ ['modifications','Modifications','Physical Embodiment & Technology Integration'],
+ ['character','Character','Character & Psychological Portrait'],
+ ['relationship','Relationship','Social Connections & Dynamics'],['trivia','Trivia','Trivia & Living Details']
+];
+const mask=media('lore_page/UI/m_panel2.webp');
+---
+<Layout title={person.name} section="lore">
+<div class="dossier" style={`--portrait-rim:url("${rim}");--portrait-mask:url("${mask}");--button:url("${media('lore_page/UI/categories_buttons/categories_button.webp')}")`}>
+  <div class="record">
+    <section class="plate facts"><div class="pane-scroll">
+      <h1>{person.name}</h1>
+      <dl>{Object.entries(fields).map(([key,label])=><div><dt>{label}:</dt><dd>{person[key] ?? ''}</dd></div>)}</dl>
+      <h2>Categories</h2>
+      <div class="selectors">{categories.map(([key,label])=><button data-category={key} aria-pressed={key==='main'} aria-controls="portrait-stage">
+        <img src={media('lore_page/UI/categories_buttons/'+(key==='main'?'character':key)+'.webp')} alt=""/>{label}
+      </button>)}</div>
+    </div></section>
+    <section class="plate identity"><div class="pane-scroll"><h2>{person.race_species==='Android'?'Etymology of Code':'Identity Semantics'}</h2><p set:html={rich(person.identity_semantics)}/></div></section>
+  </div>
+  <section class="portrait-stage" id="portrait-stage">
+    <div class="portrait-fill">{portrait(id) ? <img src={portrait(id)} alt={person.name}/> : null}</div>
+    <div class="cutout gold-mask" aria-hidden="true"></div>
+    <a class="portrait-gallery" href={route('gallery/'+id+'/')}><img src={media('lore_page/UI/gallery_button.webp')} alt="Character gallery"/></a>
+    {categories.slice(1).map(([key,,label])=><article hidden data-topic={key} class="plate topic"><div class="pane-scroll"><h2>{label}</h2><p set:html={rich(person[key])}/></div></article>)}
+  </section>
+  <aside class="plate featured"><h2>Featured Art</h2><div class="rail"><Gallery tag={id} featured/></div></aside>
+  <aside class="plate clan-peers"><h2><a href={route(affiliation?'lore/'+clan+'/':'lore/')}>Clan</a></h2>
+    {affiliation&&<div class="peers">{members(clan).map(([key])=><a href={route('characters/'+key+'/')} title={db.char[key].name}>{portrait(key,true) ? <img src={portrait(key,true)} alt={db.char[key].name}/> : db.char[key].name}</a>)}</div>}
+  </aside>
+</div>
+</Layout>
+<script>
+  const buttons=document.querySelectorAll<HTMLButtonElement>('[data-category]');
+  const topics=document.querySelectorAll<HTMLElement>('[data-topic]');
+  for(const button of buttons) button.addEventListener('click',()=>{
+    for(const item of buttons)item.setAttribute('aria-pressed',String(item===button));
+    for(const topic of topics)topic.hidden=topic.dataset.topic!==button.dataset.category;
+    if(matchMedia('(max-width: 800px)').matches)
+      document.getElementById('portrait-stage')?.scrollIntoView({block:'start'});
+  });
+</script>

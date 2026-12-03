@@ -1,0 +1,16 @@
+---
+import {media,route,site} from './content';
+import './styles.css';
+import './phone.css';
+const {title,section='home'}=Astro.props;
+const {nav,socials}=site;
+---
+<!doctype html><html lang="en"><head><meta charset="utf-8"/><meta name="viewport" content="width=device-width, initial-scale=1"/><title>{title} · Replica</title><link rel="icon" href={media('icon.png')}/></head>
+<body data-section={section} style={`--bg:url("${media('main_page/background.webp')}")`}>
+<header><a class="brand" href={route('')}><img src={media('main_page/tool_bar/replica.webp')} alt="Replica"/></a>
+<nav aria-label="Main">{nav.map(key=><a href={route(key==='home'?'':key+'/')} aria-current={section===key?'page':undefined}><span class="tab-label"><img src={media('main_page/tool_bar/'+key+'.webp')} alt={key}/></span></a>)}</nav></header>
+<main><slot/></main>
+<aside class="social" aria-label="Artist links"><details><summary aria-label="More artist links">‹</summary><div>{socials.slice(3).map(([name,icon,url])=><a href={url}><img src={media('main_page/icons/'+icon+'.webp')} alt={name}/></a>)}</div></details>{socials.slice(0,3).map(([name,icon,url])=><a href={url}><img src={media('main_page/icons/'+icon+'.webp')} alt={name}/></a>)}</aside>
+<style is:inline set:html={`@font-face{font-family:ReplicaInter;src:url("${media('Inter-Light.otf')}") format("opentype");font-weight:300;font-display:swap}`}></style>
+<script>import './gold';</script>
+</body></html>

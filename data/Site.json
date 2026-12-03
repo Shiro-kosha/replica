@@ -1,0 +1,71 @@
+{
+  "nav": [
+    "home",
+    "lore",
+    "gallery",
+    "about"
+  ],
+  "socials": [
+    [
+      "X",
+      "x",
+      "https://x.com/shiro_kosh_a"
+    ],
+    [
+      "Instagram",
+      "ig",
+      "https://www.instagram.com/shiro.kosh_a/"
+    ],
+    [
+      "Patreon",
+      "patreon",
+      "https://www.patreon.com/kosh_a"
+    ],
+    [
+      "YouTube",
+      "youtube",
+      "https://www.youtube.com/@shiro.kosh_a"
+    ],
+    [
+      "Ko-fi",
+      "ko_fi",
+      "https://ko-fi.com/kosh_a"
+    ]
+  ],
+  "banners": [
+    "gallery",
+    "lore"
+  ],
+  "about": {
+    "name": "Shiro",
+    "bio": "Digital artist with a passion for creating rich, dark, character-driven worlds and artwork. Professional robot enjoyer, obsessed with intricate biomechanical designs and atmospheric storytelling. Collaborated with Digital Extremes on official in-game assets and glyphs. Currently, Shiro is focusing on personal projects.",
+    "image": "about/about.png"
+  },
+  "lore": {
+    "ai_sisters_clan": {
+      "name": "AI_Sisters",
+      "clans": [
+        "ai_sisters_clan"
+      ],
+      "image": "lore_page/art_1.png",
+      "labelImage": "lore_page/ai_sisters.png"
+    },
+    "iki_g_clan": {
+      "name": "IKI-G",
+      "clans": [
+        "iki_g_clan"
+      ],
+      "image": "lore_page/art_2.png",
+      "labelImage": "lore_page/iki_g.png"
+    },
+    "elite": {
+      "name": "Elite",
+      "clans": [
+        "aeon_strata_clan",
+        "the_mintchells"
+      ],
+      "image": "lore_page/art_3.png",
+      "labelImage": "lore_page/elite.png"
+    }
+  }
+}

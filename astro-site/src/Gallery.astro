@@ -1,0 +1,33 @@
+---
+import {art} from './content';
+const {tag,featured=false}=Astro.props;
+const items=tag ? art.filter(pic=>pic.tags.includes(tag)) : art;
+const columns=featured ? [[]] : [[],[]];
+items.forEach((pic,i)=>columns[featured ? 0 : tag ? i%2 : pic.column-1].push(pic));
+---
+{items.length ? <div class="gallery">{columns.map(column=><div class="art-column">{column.map(pic=><a class:list={['work',{wide:pic.width>pic.height}]} href={pic.full} data-order={items.indexOf(pic)}><img src={pic.preview} alt={pic.name} width={pic.width} height={pic.height} loading="lazy"/></a>)}</div>)}</div> : null}
+<dialog class="viewer" aria-label="Artwork viewer"><button class="close" aria-label="Close">×</button><button class="prev" aria-label="Previous artwork">‹</button><img alt=""/><button class="next" aria-label="Next artwork">›</button></dialog>
+<script>
+const links=Array.from(document.querySelectorAll<HTMLAnchorElement>('a.work')).sort((a,b)=>Number(a.dataset.order)-Number(b.dataset.order));
+const dialog=document.querySelector<HTMLDialogElement>('.viewer')!;
+const picture=dialog.querySelector('img')!;
+let index=0;
+function show(i:number){
+  index=(i+links.length)%links.length;
+  picture.src=links[index].href;
+  picture.alt=links[index].querySelector('img')!.alt;
+}
+links.forEach((link,i)=>link.addEventListener('click',event=>{
+  if(event.ctrlKey||event.metaKey||event.shiftKey||event.altKey)return;
+  event.preventDefault(); show(i); dialog.showModal(); document.body.classList.add('viewing');
+}));
+dialog.querySelector('.close')!.addEventListener('click',()=>dialog.close());
+dialog.querySelector('.prev')!.addEventListener('click',()=>show(index-1));
+dialog.querySelector('.next')!.addEventListener('click',()=>show(index+1));
+dialog.addEventListener('click',e=>{if(e.target===dialog)dialog.close()});
+dialog.addEventListener('close',()=>document.body.classList.remove('viewing'));
+dialog.addEventListener('keydown',e=>{
+  if(e.key==='ArrowRight')show(index+1);
+  if(e.key==='ArrowLeft')show(index-1);
+});
+</script>

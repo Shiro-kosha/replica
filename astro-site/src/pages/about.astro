@@ -1,0 +1,8 @@
+---
+import Layout from '../Layout.astro';
+import {site,imageUrl} from '../content';
+---
+<Layout title="About" section="about">
+  <img class="about" src={imageUrl(site.about.image)} alt="Two hands framing Shiro’s artist biography"/>
+  <article class="bio panel"><h1>{site.about.name}</h1><p>{site.about.bio}</p></article>
+</Layout>

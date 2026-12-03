@@ -1,0 +1,8 @@
+---
+import Layout from '../../Layout.astro';
+import Gallery from '../../Gallery.astro';
+import {db,characterIds,route} from '../../content';
+export function getStaticPaths(){return characterIds.map(id=>({params:{id}}))}
+const {id}=Astro.params;
+---
+<Layout title={db.char[id].name+' gallery'} section="gallery"><div class="crumb"><a href={route('characters/'+id+'/')}>‹ {db.char[id].name}</a><a href={route('gallery/')}>All artworks</a></div><Gallery tag={id}/></Layout>

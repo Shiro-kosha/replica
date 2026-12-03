@@ -1,0 +1,59 @@
+---
+import Layout from '../../Layout.astro';
+import {db,site,portrait,media,route,rich,readIds} from '../../content';
+export function getStaticPaths(){
+  return [...new Set([...Object.keys(db.clans),...Object.keys(site.lore)])].map(clan=>({params:{clan}}));
+}
+const {clan}=Astro.params;
+const group=site.lore[clan] ?? Object.values(site.lore).find(group=>group.clans.includes(clan));
+const panelIds=group?.clans ?? [clan];
+const selected=panelIds.includes(clan) ? clan : panelIds[0];
+const points=Object.entries(db.lore_graph).filter(([,node])=>panelIds.includes(node.clan));
+const byId=Object.fromEntries(points);
+const top=points.length ? Math.min(...points.map(([,node])=>node.top))-130 : 0;
+const height=points.length ? Math.max(...points.map(([,node])=>node.top))-top+145 : 275;
+const pairs=points.flatMap(([id,node])=>readIds(node.binds, `lore_graph.${id}.binds`).map(other=>[id,other]));
+const edges=pairs.filter(([a,b])=>byId[a] && byId[b]).map(([a,b])=>[byId[a],byId[b]]);
+const sections={philosophy:'Philosophy',structure:'Structure',location:'Location',resources:'Resources',ex_relation:'External relations'};
+---
+<Layout title={group?.name ?? db.clans[clan].name} section="lore">
+<div class:list={['clan-layout',{'elite-tree':panelIds.length>1}]}>
+  <div class="tree" style={`aspect-ratio:1000/${height}`}>
+    <svg viewBox={`0 0 1000 ${height}`} preserveAspectRatio="none" aria-hidden="true">{edges.map(([a,b])=><line x1={Number(a.left)*1000} x2={Number(b.left)*1000} y1={a.top-top} y2={b.top-top}/>)}</svg>
+    {points.map(([id,p])=>{
+      const emblem=Boolean(db.char[id]?.Emblem);
+      const label=p.label ?? db.char[id].name;
+      const img=portrait(id,true);
+      const Tag=emblem?'button':db.char[id]?'a':'div';
+      return <Tag class="node" href={Tag==='a'?route('characters/'+id+'/'):undefined} data-emblem={emblem?id:undefined}
+        aria-controls={emblem?'panel-'+id:undefined} aria-pressed={emblem?String(selected===id):undefined}
+        style={`left:${Number(p.left)*100}%;top:${(p.top-top)*100/height}%`}>
+        {img ? <img src={img} alt=""/> : null}
+        <img class="circle-frame" src={media('lore_page/iki_g_clan/clan_tree/circle_frame.webp')} alt=""/>
+        <span>{label}</span>
+      </Tag>
+    })}
+  </div>
+  {panelIds.map(id=>{
+    const info=db.clans[id];
+    return <article class="panel" id={'panel-'+id} data-clan-panel={id} hidden={id!==selected}>
+      <h1>{info.name}</h1>
+      {Object.entries(sections).map(([key,label])=><section><h2>{label}</h2><p set:html={rich(info[key])}/></section>)}
+    </article>
+  })}
+</div>
+</Layout>
+<script>
+const emblems=document.querySelectorAll<HTMLButtonElement>('[data-emblem]');
+const panels=document.querySelectorAll<HTMLElement>('[data-clan-panel]');
+for(const button of emblems) button.addEventListener('click',()=>{
+  for(const emblem of emblems) emblem.setAttribute('aria-pressed',String(emblem===button));
+  for(const panel of panels){
+    panel.hidden=panel.dataset.clanPanel!==button.dataset.emblem;
+    if(!panel.hidden){
+      panel.scrollTop=0;
+      if(matchMedia('(max-width:800px)').matches) panel.scrollIntoView({block:'start'});
+    }
+  }
+});
+</script>

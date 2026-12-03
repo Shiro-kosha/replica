@@ -1,0 +1,16 @@
+{
+  "name": "replica-archive",
+  "private": true,
+  "overrides": { "unifont": "0.7.4" },
+  "type": "module",
+  "scripts": {
+    "dev": "astro dev",
+    "build": "astro build",
+    "pages": "node scripts/pages.mjs",
+    "preview": "astro preview"
+  },
+  "dependencies": {
+    "astro": "^5.16.0",
+    "sharp": "^0.34.0"
+  }
+}

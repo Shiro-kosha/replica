@@ -1,0 +1,5 @@
+---
+import Layout from '../Layout.astro';
+import {media,route,site} from '../content';
+---
+<Layout title="Home">{site.banners.map(key=><a class="banner" href={route(key+'/')} style={`background-image:url("${media('main_page/'+key+'_banner.webp')}")`}><img src={media('main_page/'+key+'_button.webp')} alt={key}/></a>)}</Layout>
