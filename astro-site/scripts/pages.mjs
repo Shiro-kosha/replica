@@ -8,7 +8,7 @@ const root = path.resolve(project, '..');
 const dist = path.join(project, 'dist');
 const manifest = path.join(project, 'pages-files.json');
 execFileSync(process.execPath, [path.join(project, 'node_modules/astro/astro.js'), 'build'], {
-  cwd: project, stdio: 'inherit', env: { ...process.env, SITE_BASE: '/' }
+  cwd: project, stdio: 'inherit', env: { ...process.env, SITE_BASE: '/replica/' }
 });
 
 // Only remove previously published files. Sources and the local archive share this root.
@@ -28,20 +28,7 @@ async function listFiles(dir) {
   }
   return files;
 }
-const builtFiles = await listFiles(dist);
-// Keep bookmarks to pages published under the former project-site address.
-for (const name of builtFiles.filter(name => name.endsWith('index.html'))) {
-  const target = '/' + name.slice(0, -'index.html'.length);
-  const alias = 'replica/' + name;
-  destination(alias);
-  const file = path.join(dist, alias);
-  await mkdir(path.dirname(file), {recursive:true});
-  await writeFile(file, `<!doctype html><html lang="en"><meta charset="utf-8"><title>Replica</title>
-<script>location.replace(${JSON.stringify(target)} + location.search + location.hash)</script>
-<meta http-equiv="refresh" content="0;url=${target}"><a href="${target}">Open Replica</a></html>\n`);
-  builtFiles.push(alias);
-}
-const files = builtFiles.sort();
+const files = (await listFiles(dist)).sort();
 const previous = JSON.parse(await readFile(manifest, 'utf8').catch(error => {
   if (error.code !== 'ENOENT') throw error;
   return '[]';
