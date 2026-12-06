@@ -1,10 +1,9 @@
 ---
 import Layout from '../../Layout.astro';
-import {site,db,media,route,imageUrl} from '../../content';
+import {site,media,route,imageUrl} from '../../content';
 ---
 <Layout title="Lore" section="lore"><div class="clans">{Object.entries(site.lore).map(([slug,group])=>
   <a href={route('lore/'+slug+'/')}>
     <span class="clan-art"><img src={imageUrl(group.image)} alt=""/><img class="frame" src={media('lore_page/frame.webp')} alt=""/></span>
     <img class="clan-name" src={imageUrl(group.labelImage)} alt={group.name}/>
-  </a>)}</div>
-<div class="unaffiliated">{Object.entries(db.char).filter(([id])=>!db.clans[db.lore_graph[id]?.clan]).map(([id,c])=><a href={route('characters/'+id+'/')}>{c.name}</a>)}</div></Layout>
+  </a>)}</div></Layout>
