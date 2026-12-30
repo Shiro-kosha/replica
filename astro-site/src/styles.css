@@ -32,7 +32,7 @@ main{max-width:2100px;margin:1vw auto 0;padding-bottom:74px;animation:appear .22
 .social summary{font:24px/1 Georgia;color:var(--gold);list-style:none}
 .social details[open] summary{transform:rotate(180deg)}
 .clans{display:flex;justify-content:center;gap:5vw;padding:2vw}
-.clans a{min-width:0;text-align:center}
+.clans a{width:clamp(min(11vw,200px),25vh,18vw);min-width:0;text-align:center}
 .clan-art{display:block;position:relative}
 .clan-art>img:first-child{height:min(61vh,42vw);width:auto}
 .frame{position:absolute;inset:0;width:100%;height:100%;pointer-events:none}
@@ -96,8 +96,9 @@ header a,.name-wrap{position:relative;display:block}
 .clans a{display:flex;flex-direction:column;align-items:center}
 .clan-art{width:min(20.3vh,14vw);aspect-ratio:535/1607}
 .clan-art>img:first-child,.clan-art>.frame{position:absolute;inset:0;width:100%;height:100%}
-.name-wrap{margin:15px auto;width:fit-content;max-width:100%}
-.name-wrap .clan-name{margin:0;width:auto;max-width:100%;object-fit:fill}
+.name-wrap{margin:15px 0;width:max-content}
+.name-wrap .clan-name{margin:0;width:auto;max-width:none}
+.name-wrap .sprite-highlight{mask-size:contain}
 .clan-layout{grid-template-columns:minmax(0,1.25fr) minmax(0,1fr)}
 .node{width:min(187px,21.765%);border-radius:50%;background:#000}
 .node .circle-frame{position:absolute;inset:0;background:none;border:none;border-radius:0}
@@ -146,6 +147,8 @@ body[data-section=about] main{min-height:0;flex:1;width:100%;margin:0 auto;paddi
   .record{gap:8px}.portrait-stage{width:min(100%,550px);justify-self:center}
   .rail,.clan-peers .peers{max-height:48vh}
   .clan-layout{grid-template-columns:1fr}
+  .clans{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));justify-items:center}
+  .clans a{width:100%}
   .clan-art{width:27vw}
   .clan-art>img:first-child{height:100%}
   .node{width:min(187px,17.85%)}
@@ -153,8 +156,3 @@ body[data-section=about] main{min-height:0;flex:1;width:100%;margin:0 auto;paddi
 }
 
 .clan-layout .panel{border-color:transparent;background:linear-gradient(#1e242b,#1e242b) padding-box,var(--shine) border-box,linear-gradient(var(--edge),var(--edge)) border-box}
-
-.elite-tree button.node{border:0;padding:0;color:inherit;font:inherit}
-.elite-tree .node-initials{display:grid;place-items:center;aspect-ratio:1;border-radius:50%;background:#1e242b;color:var(--gold);font:normal clamp(16px,3vw,50px)/1 Georgia,serif}
-.elite-tree .panel{scroll-margin-top:70px}
-@media(min-width:801px){.elite-tree .panel{position:sticky;top:10vw;max-height:calc(100dvh - 11vw);overflow:auto}}

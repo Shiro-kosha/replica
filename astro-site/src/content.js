@@ -27,8 +27,8 @@ export const art = Object.entries(db.gallery).map(([name, item]) => ({
   preview:media('gallery/arts/'+name+'.webp'), full:media('gallery/arts/'+name+'.jpg')
 }));
 export const imageUrl = source => source ? media(source.replace(/\.(png|jpg)$/i,'.webp')) : undefined;
-export const characterIds = Object.keys(db.char).filter(id => !db.char[id].Emblem);
-export const members = clan => Object.entries(db.lore_graph).filter(([id,node])=>node.clan===clan && !db.char[id]?.Emblem);
+export const characterIds = Object.keys(db.char).filter(id => !Object.hasOwn(db.clans,id) && !db.char[id].Emblem);
+export const members = clan => Object.entries(db.lore_graph).filter(([id,node])=>node.clan===clan && characterIds.includes(id));
 const portraitFiles = Object.keys(import.meta.glob('../assets/lore_page/*/{clan_tree,inf_page}/*.{png,jpg,PNG,JPG}'))
   .map(file => file.slice('../assets/'.length));
 export function portrait(id, small=false) {

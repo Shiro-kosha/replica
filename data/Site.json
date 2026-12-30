@@ -43,29 +43,21 @@
   },
   "lore": {
     "ai_sisters_clan": {
-      "name": "AI_Sisters",
-      "clans": [
-        "ai_sisters_clan"
-      ],
       "image": "lore_page/art_1.png",
+      "labelAlt": "The Myriad",
       "labelImage": "lore_page/ai_sisters.png"
     },
     "iki_g_clan": {
-      "name": "IKI-G",
-      "clans": [
-        "iki_g_clan"
-      ],
       "image": "lore_page/art_2.png",
       "labelImage": "lore_page/iki_g.png"
     },
-    "elite": {
-      "name": "Elite",
-      "clans": [
-        "aeon_strata_clan",
-        "the_mintchells"
-      ],
+    "aeon_strata_clan": {
       "image": "lore_page/art_3.png",
-      "labelImage": "lore_page/elite.png"
+      "labelImage": "lore_page/aeon_strata.png"
+    },
+    "the_mintchells": {
+      "image": "lore_page/art_4.png",
+      "labelImage": "lore_page/the_mintchells.png"
     }
   }
 }
